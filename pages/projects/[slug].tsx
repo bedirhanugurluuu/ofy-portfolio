@@ -6,6 +6,7 @@ import Link from "next/link";
 import { GetStaticProps, GetStaticPaths } from "next";
 import { fetchProjectBySlugSSR, fetchProjectsSSR, fetchProjectGallery, normalizeImageUrl, Project, ProjectGalleryItem, isSupabaseImage, shouldUnoptimizeImage } from "@/lib/api";
 import SEO from "@/components/SEO";
+import { SITE_NAME, SITE_URL } from "@/lib/site-config";
 
 interface ProjectDetailProps {
   project: Project | null;
@@ -38,12 +39,12 @@ export default function ProjectDetail({ project, moreProjects, galleryImages }: 
       ? { image: normalizeImageUrl(project.banner_media) }
       : {}),
     "creator": {
-      "@type": "Organization",
-      "name": "OFY"
+      "@type": "Person",
+      "name": SITE_NAME
     },
     "dateCreated": project.created_at,
     "dateModified": project.updated_at,
-    "url": `https://farukyilmaz.com/projects/${project.slug}`,
+    "url": `${SITE_URL}/projects/${project.slug}`,
     "mainEntity": {
       "@type": "Project",
       "name": project.title,

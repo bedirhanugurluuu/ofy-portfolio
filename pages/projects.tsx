@@ -7,6 +7,7 @@ import React from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { GetStaticProps } from "next";
 import SEO from "@/components/SEO";
+import { SITE_NAME, SITE_URL } from "@/lib/site-config";
 
 interface Project {
   id: number;
@@ -51,9 +52,9 @@ export default function ProjectsPage({ projects }: Props) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Projects - OFY Portfolio",
-    "description": "Explore our creative projects and design work. From brand strategy to visual design, discover how we create compelling stories.",
-    "url": "https://farukyilmaz.com/projects",
+    "name": `${SITE_NAME} | Projects`,
+    "description": "A selection of my projects, from brand strategy to visual design.",
+    "url": `${SITE_URL}/projects`,
     "mainEntity": {
       "@type": "ItemList",
       "numberOfItems": projects.length,
@@ -64,10 +65,10 @@ export default function ProjectsPage({ projects }: Props) {
           "@type": "CreativeWork",
           "name": project.title,
           "description": project.subtitle,
-          "url": `https://farukyilmaz.com/projects/${project.slug}`,
+          "url": `${SITE_URL}/projects/${project.slug}`,
           "creator": {
-            "@type": "Organization",
-            "name": "OFY"
+            "@type": "Person",
+            "name": SITE_NAME
           },
           "dateCreated": project.created_at,
           "dateModified": project.updated_at
@@ -80,7 +81,7 @@ export default function ProjectsPage({ projects }: Props) {
     <>
       <SEO 
         title="Faruk Yılmaz | Projects"
-        description="Explore our creative projects and design work. From brand strategy to visual design, discover how we create compelling stories that leave lasting impressions."
+        description="A selection of my projects, from brand strategy to visual design."
         image="https://farukyilmaz.com/images/projects-og.jpg"
         schema={schema}
       />

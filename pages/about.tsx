@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import { GetStaticProps } from 'next';
 import { fetchAbout, AboutContent, fetchSlider, SliderItem, fetchWhatWeDo, WhatWeDoContent, fetchProjectsSSR, Project } from '@/lib/api';
 import SEO from '@/components/SEO';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site-config';
 
 const AnimatedAbout = dynamic(() => import("@/components/AnimatedAbout"), {
 });
@@ -19,13 +20,14 @@ export default function AboutPage({ aboutContent, sliderItems, whatWeDoContent, 
   const schema = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    "name": "About - OFY Portfolio",
-    "description": aboutContent?.description || "A collective of visionaries shaping tomorrow, where creativity and innovation intersect.",
-    "url": "https://farukyilmaz.com/about",
+    "name": `${SITE_NAME} | About`,
+    "description": aboutContent?.main_text || aboutContent?.description || SITE_DESCRIPTION,
+    "url": `${SITE_URL}/about`,
     "mainEntity": {
-      "@type": "Organization",
-      "name": "OFY",
-      "description": aboutContent?.description || "Creative design studio specializing in brand strategy and visual design",
+      "@type": "Person",
+      "name": SITE_NAME,
+      "url": `${SITE_URL}/about`,
+      "description": aboutContent?.main_text || aboutContent?.description || SITE_DESCRIPTION,
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Services",
@@ -63,7 +65,7 @@ export default function AboutPage({ aboutContent, sliderItems, whatWeDoContent, 
     <>
       <SEO 
         title="Faruk Yılmaz | About"
-        description={aboutContent?.description || "A collective of visionaries shaping tomorrow, where creativity and innovation intersect. Our studio is built on the belief that bold ideas and meticulous execution drive meaningful design."}
+        description={aboutContent?.main_text || aboutContent?.description || SITE_DESCRIPTION}
         image={aboutContent?.image_path ? `https://lsxafginsylkeuyzuiau.supabase.co/storage/v1/object/public/uploads/${aboutContent.image_path}` : "https://farukyilmaz.com/images/about-og.jpg"}
         schema={schema}
       />
@@ -98,9 +100,9 @@ export const getStaticProps: GetStaticProps = async () => {
       props: {
         aboutContent: {
           id: '',
-          title: "About Us",
-          subtitle: "A collective of visionaries shaping tomorrow",
-          description: "A collective of visionaries shaping tomorrow, where creativity and innovation intersect. Our studio is built on the belief that bold ideas and meticulous execution drive meaningful design.",
+          title: "About",
+          subtitle: "Design led by clarity, discipline and intention.",
+          description: "I approach design with discipline and intention.",
           image_path: "",
           created_at: new Date().toISOString(),
           updated_at: new Date().toISOString()
@@ -108,8 +110,8 @@ export const getStaticProps: GetStaticProps = async () => {
         sliderItems: [],
         whatWeDoContent: {
           id: '',
-          title: "What We Do",
-          subtitle: "We create digital experiences that matter",
+          title: "What I Focus On",
+          subtitle: "A focused practice of strategy, identity and visual communication.",
           service_1_title: "Brand Strategy",
           service_1_items: "Brand Audit\nResearch\nAudience\nCompetitive Analysis\nPositioning\nTone of Voice\nSocial Media",
           service_2_title: "Digital Design",

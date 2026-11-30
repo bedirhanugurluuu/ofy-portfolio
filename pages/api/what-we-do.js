@@ -8,9 +8,9 @@ const supabase = createClient(
 
 const defaultContent = {
   id: null,
-  title: 'What We Do',
+  title: 'What I Focus On',
   subtitle:
-    'We create meaningful digital experiences that connect brands with their audiences.',
+    'A focused practice of strategy, identity and visual communication.',
   service_1_title: 'Brand Strategy',
   service_1_items:
     'Brand Audit\nResearch\nAudience\nCompetitive Analysis\nPositioning\nTone of Voice\nSocial Media',

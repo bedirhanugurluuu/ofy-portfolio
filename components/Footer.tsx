@@ -37,7 +37,13 @@ export default function Footer() {
                         {footer.cta_title}
                     </p>
                     <a
-                        href={footer.cta_link}
+                        href={
+                          !footer.cta_link ||
+                          footer.cta_link.startsWith("#") ||
+                          footer.cta_link.startsWith("/#")
+                            ? "/contact"
+                            : footer.cta_link
+                        }
                         className="text-white text-3xl lg:text-4xl transition font-medium relative inline-block group hover:opacity-50"
                     >
                         <span className="block text-white group">

@@ -10,6 +10,7 @@ import { GetStaticPaths, GetStaticProps } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { SITE_NAME, SITE_URL } from "@/lib/site-config";
 
 type Props = {
   article: News;
@@ -47,20 +48,17 @@ export default function BlogDetailPage({ article, relatedArticles }: Props) {
     headline: article.title,
     description: article.content.replace(/<[^>]*>/g, "").slice(0, 160),
     image: article.news_images.map((image) => normalizeImageUrl(image.image_path)),
-    author: { "@type": "Organization", name: "OFY" },
+    author: { "@type": "Person", name: SITE_NAME, url: SITE_URL },
     publisher: {
-      "@type": "Organization",
-      name: "OFY",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://farukyilmaz.com/images/logo.png",
-      },
+      "@type": "Person",
+      name: SITE_NAME,
+      url: SITE_URL,
     },
     datePublished: article.created_at,
     dateModified: article.updated_at,
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://farukyilmaz.com/blog/${article.slug}`,
+      "@id": `${SITE_URL}/blog/${article.slug}`,
     },
   };
 
@@ -77,7 +75,7 @@ export default function BlogDetailPage({ article, relatedArticles }: Props) {
         type="article"
         publishedTime={article.created_at}
         modifiedTime={article.updated_at}
-        author="OFY Studio"
+        author={SITE_NAME}
         schema={schema}
       />
 

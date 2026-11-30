@@ -254,6 +254,6 @@ self.addEventListener('push', (event) => {
   };
   
   event.waitUntil(
-    self.registration.showNotification('Portfolio Update', options)
+    self.registration.showNotification('Faruk Yılmaz', options)
   );
 });

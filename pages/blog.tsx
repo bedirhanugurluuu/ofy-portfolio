@@ -1,4 +1,5 @@
 import SEO from "@/components/SEO";
+import { SITE_NAME, SITE_URL } from "@/lib/site-config";
 import {
   fetchNews,
   isSupabaseImage, shouldUnoptimizeImage,
@@ -22,16 +23,16 @@ export default function BlogPage({ news }: Props) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: "Journal - OFY Portfolio",
-    description: "Insights, thoughts, and stories from our creative journey.",
-    url: "https://farukyilmaz.com/blog",
-    publisher: { "@type": "Organization", name: "OFY" },
+    name: `${SITE_NAME} | Journal`,
+    description: "Insights, thoughts, and stories from my work.",
+    url: `${SITE_URL}/blog`,
+    publisher: { "@type": "Person", name: SITE_NAME, url: SITE_URL },
     blogPost: news.map((article) => ({
       "@type": "BlogPosting",
       headline: article.title,
       datePublished: article.created_at,
       dateModified: article.updated_at,
-      url: `https://farukyilmaz.com/blog/${article.slug}`,
+      url: `${SITE_URL}/blog/${article.slug}`,
       image: article.news_images[0]
         ? normalizeImageUrl(article.news_images[0].image_path)
         : null,
@@ -42,7 +43,7 @@ export default function BlogPage({ news }: Props) {
     <>
       <SEO
         title="Faruk Yılmaz | Blog"
-        description="Insights, thoughts, and stories from our creative journey."
+        description="Insights, thoughts, and stories from my work."
         image="https://farukyilmaz.com/images/blog-og.jpg"
         schema={schema}
       />

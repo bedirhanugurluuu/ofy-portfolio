@@ -3,6 +3,7 @@ import { GetStaticProps } from 'next';
 import { fetchContact, ContactContent } from '@/lib/api';
 import ContactPage from '../components/ContactPage';
 import SEO from '@/components/SEO';
+import { SITE_NAME, SITE_URL } from '@/lib/site-config';
 
 interface ContactPageProps {
   contactContent: ContactContent;
@@ -13,16 +14,16 @@ function Contact({ contactContent }: ContactPageProps) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    "name": "Contact - OFY Portfolio",
-    "description": "Get in touch with OFY. We're here to help bring your creative vision to life.",
-    "url": "https://farukyilmaz.com/contact"
+    "name": `${SITE_NAME} | Contact`,
+    "description": "Get in touch. I work on brand strategy, design, and development.",
+    "url": `${SITE_URL}/contact`
   };
 
   return (
     <>
       <SEO 
         title="Faruk Yılmaz | Contact"
-        description="Get in touch with OFY. We're here to help bring your creative vision to life. Contact us for brand strategy, design, and development services."
+        description="Get in touch. I work on brand strategy, design, and development."
         image="https://farukyilmaz.com/images/contact-og.jpg"
         schema={schema}
       />

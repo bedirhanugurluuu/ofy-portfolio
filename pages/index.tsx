@@ -13,6 +13,12 @@ import {
   Project,
   IntroBanner as IntroBannerType,
 } from '@/lib/api';
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from '@/lib/site-config';
 
 interface HomeProps {
   featuredProjects: Project[];
@@ -35,21 +41,19 @@ export default function Home({ featuredProjects, introBanners }: HomeProps) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "OFY - Creative Portfolio & Design Studio",
-    "url": "https://farukyilmaz.com",
-    "description": "OFY is a creative design studio specializing in brand strategy, visual design, and digital experiences.",
+    "name": SITE_NAME,
+    "url": SITE_URL,
+    "description": SITE_DESCRIPTION,
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://farukyilmaz.com/projects?search={search_term_string}",
+      "target": `${SITE_URL}/projects?search={search_term_string}`,
       "query-input": "required name=search_term_string"
     },
     "publisher": {
-      "@type": "Organization",
-      "name": "OFY",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://farukyilmaz.com/images/og-image.jpg"
-      }
+      "@type": "Person",
+      "name": SITE_NAME,
+      "url": SITE_URL,
+      "image": DEFAULT_OG_IMAGE
     }
   };
 
@@ -77,9 +81,9 @@ export default function Home({ featuredProjects, introBanners }: HomeProps) {
         )}
       </Head>
       <SEO 
-        title="Faruk Yılmaz Design Studio"
-        description="OFY is a creative design studio specializing in brand strategy, visual design, and digital experiences. We create compelling stories that leave lasting impressions."
-        image="https://farukyilmaz.com/images/og-image.jpg"
+        title={SITE_NAME}
+        description={SITE_DESCRIPTION}
+        image={DEFAULT_OG_IMAGE}
         schema={schema}
       />
       <div>

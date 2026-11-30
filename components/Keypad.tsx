@@ -268,8 +268,8 @@ export default function Keypad({ onKeyClick }: KeypadProps) {
           <>
             <div className="keypad__base">
               <img 
-                src="https://assets.codepen.io/605876/keypad-base.png?format=auto&quality=86" 
-                alt="Keypad base"
+                src="/images/keypad/keypad-base.png" 
+                alt=""
                 loading="lazy"
                 decoding="async"
                 width="400"
@@ -294,7 +294,7 @@ export default function Keypad({ onKeyClick }: KeypadProps) {
                     <span className="key__content">
                       <span className="key__text">{keyConfig.text}</span>
                       <img 
-                        src={`https://assets.codepen.io/605876/keypad-${keyConfig.type}.png?format=auto&quality=86`}
+                        src={`/images/keypad/keypad-${keyConfig.type}.png`}
                         alt=""
                         loading="lazy"
                         decoding="async"

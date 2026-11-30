@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import {
   DEFAULT_OG_IMAGE,
   SITE_BRAND,
+  SITE_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
   TWITTER_HANDLE,
@@ -25,8 +26,8 @@ interface SEOProps {
 }
 
 export default function SEO({
-  title = `${SITE_NAME} Design Studio`,
-  description = `${SITE_NAME} is a creative design studio specializing in brand strategy, visual design, and digital experiences. We create compelling stories that leave lasting impressions.`,
+  title = SITE_NAME,
+  description = SITE_DESCRIPTION,
   image = DEFAULT_OG_IMAGE,
   type = 'website',
   publishedTime,
@@ -47,12 +48,11 @@ export default function SEO({
 
   const defaultSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': 'Person',
     name: SITE_NAME,
     url: SITE_URL,
-    logo: DEFAULT_OG_IMAGE,
-    description:
-      'Creative design studio specializing in brand strategy and visual design',
+    image: DEFAULT_OG_IMAGE,
+    description: SITE_DESCRIPTION,
     sameAs: [
       'https://www.linkedin.com/in/faruk-yilmaz',
       'https://www.behance.net/FarukYilmaz',
@@ -68,7 +68,7 @@ export default function SEO({
       <meta name="author" content={author} />
       <meta
         name="keywords"
-        content="design studio, brand strategy, visual design, creative agency, portfolio"
+        content="Faruk Yılmaz, brand strategy, visual design, digital experiences, portfolio"
       />
 
       <link rel="canonical" href={url} />
